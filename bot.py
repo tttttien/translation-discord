@@ -1,5 +1,8 @@
 import discord
 from googletrans import Translator
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 # Khởi tạo intents và client
 intents = discord.Intents.default()
@@ -45,4 +48,5 @@ async def on_message(message):
                 print(f"Lỗi khi dịch sang {lang_code}: {e}")
 
 # 🚫 KHÔNG dán token công khai! Dán token khi chạy local hoặc dùng biến môi trường.
-client.run('MTQwNDQyOTk4NTAzMjE3OTc2Mw.GGzUU0.wNOSIafcGjJl93bT6AIVSqkG2Qbk-9Aa2-pMyU')
+TOKEN = os.getenv('DISCORD_TOKEN')
+client.run(TOKEN)
